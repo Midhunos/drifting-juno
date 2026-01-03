@@ -88,22 +88,28 @@ if (SpeechRecognition) {
     recognition.maxAlternatives = 1;
 
     let isListening = false;
+    let activeSession = false;
+    let sessionTimer = null;
 
     recognition.onstart = () => {
         isListening = true;
         arcReactor.classList.add('listening');
-        userText.textContent = "Listening for 'Jarvis'...";
+        if (!activeSession) {
+            userText.textContent = "Listening for 'Jarvis'...";
+        }
     };
 
     recognition.onend = () => {
         isListening = false;
         arcReactor.classList.remove('listening');
-        // Auto-restart loop
-        try {
-            recognition.start();
-        } catch (e) {
-            console.log("Restarting info:", e);
-        }
+        // Auto-restart loop with slight delay
+        setTimeout(() => {
+            try {
+                recognition.start();
+            } catch (e) {
+                console.log("Restarting info:", e);
+            }
+        }, 300);
     };
 
     recognition.onresult = (event) => {
