@@ -1,0 +1,284 @@
+:root {
+    --primary-cyan: #00ff41;
+    /* Hacking Green */
+    --primary-glow: rgba(0, 255, 65, 0.6);
+    --secondary-blue: #008f11;
+    /* Darker Matrix Green */
+    --alert-red: #ff3333;
+    --bg-dark: #000000;
+    --font-head: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--primary-cyan);
+    font-family: var(--font-body);
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Fixed: No scrollbars */
+    background: radial-gradient(circle at center, #051505 0%, #000000 100%);
+    padding: 0;
+}
+
+/* Background Effects */
+.bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    animation: grid-move 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes grid-move {
+    0% {
+        transform: perspective(500px) rotateX(20deg) translateY(0);
+    }
+
+    100% {
+        transform: perspective(500px) rotateX(20deg) translateY(50px);
+    }
+}
+
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(to bottom, transparent, var(--primary-cyan), transparent);
+    opacity: 0.1;
+    animation: scan 6s linear infinite;
+    pointer-events: none;
+    box-shadow: 0 0 20px var(--primary-cyan);
+}
+
+@keyframes scan {
+    0% {
+        top: -10%;
+    }
+
+    100% {
+        top: 110%;
+    }
+}
+
+.container {
+    text-align: center;
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    z-index: 10;
+}
+
+/* ARC REACTOR */
+.arc-reactor {
+    width: 250px;
+    height: 250px;
+    margin: 0 auto 60px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.arc-reactor:hover {
+    transform: scale(1.05);
+}
+
+.arc-reactor:active {
+    transform: scale(0.95);
+}
+
+.reactor-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid var(--primary-cyan);
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.ring-outer {
+    width: 100%;
+    height: 100%;
+    border: 4px dashed var(--primary-cyan);
+    animation: spin-cw 10s linear infinite;
+}
+
+.ring-mid {
+    width: 75%;
+    height: 75%;
+    border: 2px solid var(--primary-cyan);
+    border-top: 2px solid transparent;
+    border-bottom: 2px solid transparent;
+    animation: spin-ccw 5s linear infinite;
+}
+
+.ring-inner {
+    width: 50%;
+    height: 50%;
+    border: 5px solid var(--primary-cyan);
+    opacity: 0.8;
+    box-shadow: inset 0 0 20px var(--primary-cyan);
+}
+
+.reactor-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30%;
+    height: 30%;
+    background: radial-gradient(circle, #fff 0%, var(--primary-cyan) 60%, transparent 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 40px var(--primary-cyan), 0 0 80px var(--primary-cyan);
+    animation: pulse-core 2s ease-in-out infinite alternate;
+}
+
+/* Listening State Animation */
+.arc-reactor.listening .ring-outer {
+    border-color: var(--alert-red);
+    box-shadow: 0 0 20px var(--alert-red);
+    animation-duration: 2s;
+}
+
+.arc-reactor.listening .reactor-core {
+    background: radial-gradient(circle, #fff 0%, var(--alert-red) 60%, transparent 100%);
+    box-shadow: 0 0 50px var(--alert-red);
+}
+
+@keyframes spin-cw {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes spin-ccw {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(-360deg);
+    }
+}
+
+@keyframes pulse-core {
+    0% {
+        opacity: 0.7;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
+
+/* HUD ELEMENTS */
+.hud-text {
+    font-family: var(--font-head);
+    font-size: 1.5rem;
+    margin: 20px auto;
+    padding: 25px;
+    border: 1px solid var(--primary-glow);
+    background: rgba(0, 20, 40, 0.6);
+    border-radius: 4px;
+    width: 80%;
+    backdrop-filter: blur(8px);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
+}
+
+.hud-text::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    border-top: 2px solid var(--primary-cyan);
+    border-left: 2px solid var(--primary-cyan);
+}
+
+.hud-text::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    border-bottom: 2px solid var(--primary-cyan);
+    border-right: 2px solid var(--primary-cyan);
+}
+
+#jarvis-text {
+    color: #fff;
+    text-shadow: 0 0 10px var(--primary-cyan);
+}
+
+#user-text {
+    color: var(--secondary-blue);
+    font-size: 1.2rem;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* Voice Controls */
+.voice-controls {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.hud-select {
+    background: rgba(0, 10, 20, 0.9);
+    border: 1px solid var(--primary-cyan);
+    color: var(--primary-cyan);
+    padding: 10px 20px;
+    font-family: var(--font-head);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    border-radius: 0;
+    outline: none;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+    transition: all 0.3s;
+}
+
+.hud-select:hover {
+    background: rgba(0, 243, 255, 0.1);
+    box-shadow: 0 0 20px var(--primary-cyan);
+}
+
+footer {
+    position: fixed;
+    bottom: 20px;
+    font-size: 0.7rem;
+    color: rgba(0, 243, 255, 0.3);
+    font-family: var(--font-body);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
